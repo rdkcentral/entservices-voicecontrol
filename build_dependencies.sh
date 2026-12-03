@@ -8,6 +8,8 @@ GITHUB_WORKSPACE="${PWD}"
 ls -la ${GITHUB_WORKSPACE}
 cd ${GITHUB_WORKSPACE}
 
+git config --global --add safe.directory "${GITHUB_WORKSPACE}"
+
 BUILD_TESTS=false
 for arg in "$@"; do
     if [ "$arg" = "--build-tests" ]; then
@@ -47,7 +49,7 @@ cd Thunder
 git checkout 2c0fcc5529e7da734be558ca6efa05d934dcce31
 cd ..
 
-git clone --single-branch --depth 1 --branch develop https://github.com/rdkcentral/entservices-apis.git
+git clone --single-branch --depth 1 --branch 4.3.4 https://github.com/rdkcentral/entservices-apis.git
 
 git clone --single-branch --depth 1 --branch $CTRLM_TAG https://github.com/rdkcentral/control.git
 
@@ -180,6 +182,20 @@ echo "==========================================================================
 
 cd ../../
 cp -r /usr/include/gstreamer-1.0/gst /usr/include/glib-2.0/* /usr/lib/x86_64-linux-gnu/glib-2.0/include/* /usr/local/include/trower-base64/base64.h /usr/include/libdrm/drm.h /usr/include/libdrm/drm_mode.h /usr/include/xf86drm.h .
+
+#############################
+# Build entservices-helpers
+echo "======================================================================================"
+echo "building entservices-helpers"
+cd $GITHUB_WORKSPACE
+git clone --branch develop https://github.com/rdkcentral/entservices-helpers.git
+cmake -G Ninja -S entservices-helpers -B build/entservices-helpers \
+    -DEXCEPTIONS_ENABLE=ON \
+    -DCMAKE_INSTALL_PREFIX="$GITHUB_WORKSPACE/install/usr" \
+    -DCMAKE_MODULE_PATH="$GITHUB_WORKSPACE/install/tools/cmake" \
+    "-DCMAKE_CXX_FLAGS=-I$GITHUB_WORKSPACE/entservices-testframework/Tests/mocks -I$GITHUB_WORKSPACE/entservices-testframework/Tests/headers -I$GITHUB_WORKSPACE/entservices-testframework/Tests/headers/rdk/iarmbus -include $GITHUB_WORKSPACE/entservices-testframework/Tests/mocks/Iarm.h "
+
+cmake --build build/entservices-helpers --target install
 
 ############################
 # Build test dependencies
