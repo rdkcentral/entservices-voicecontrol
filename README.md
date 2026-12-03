@@ -77,7 +77,7 @@ curl -d '{"jsonrpc":"2.0","id":"7","method":"org.rdk.VoiceControl.1.voiceSession
 # Listen to a specific paired PTT remote
 curl -d '{"jsonrpc":"2.0","id":"8","method":"org.rdk.VoiceControl.1.voiceSessionRequest","params":{"type":"ptt_listen","macAddr":"AA:BB:CC:DD:EE:FF"}}' http://127.0.0.1:9998/jsonrpc
 
-# Listen to a specific paired PTT remote for 5 seconds (audioDuration in milliseconds, 1 to 300000)
+# Listen to a specific paired PTT remote for 5 seconds (audioDuration in milliseconds, 1 to 30000)
 curl -d '{"jsonrpc":"2.0","id":"9","method":"org.rdk.VoiceControl.1.voiceSessionRequest","params":{"type":"ptt_listen","macAddr":"AA:BB:CC:DD:EE:FF","audioDuration":5000}}' http://127.0.0.1:9998/jsonrpc
 
 # Stop listening using the sessionId returned by voiceSessionRequest
